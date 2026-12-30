@@ -278,7 +278,7 @@ Each one says what to do, what it could be worth, and how to tell if it is worki
 
 Download the workbook and open it in Excel on a computer. Click **Enable Editing**, then click a business type or a month to filter the dashboard. The original daily file is about 60 MB, so I left it out.
 
-**Tools:** Microsoft Excel, Power Query, PivotTables, slicers
+**Tools:** Microsoft Excel, Power Query, PivotTables.
 
 ---
 
