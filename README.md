@@ -4,7 +4,7 @@ An Excel analysis of two years of sales, costs and profit at a retailer trading 
 
 ![Profit and loss dashboard](images/dashboard-dark.png)
 
-**Contents:** [Background](#background) | [The data](#the-data) | [Executive summary](#executive-summary) | [Detailed insights](#detailed-insights) | [Recommendations](#recommendations) | [Limits](#limits-of-the-analysis) | [Files](#files)
+**Contents:** [Background](#background) | [The data](#the-data) | [Executive summary](#executive-summary) | [Detailed insights](#detailed-insights) | [Recommendations](#recommendations) | [More views](#more-views) | [Limits](#limits-of-the-analysis) | [Files](#files)
 
 ---
 
@@ -241,6 +241,22 @@ Each one says what to do, what it could be worth, and how to tell if it is worki
 **How to know it is working:** profit in November and December should be higher than in the same months last year.
 
 ![Insights page in the workbook](images/insights.png)
+
+---
+
+## More views
+
+**Click a month.** The chart highlights that month and shows its profit. Here, October 2025 made $7.1M before tax.
+
+![Dashboard with October selected](images/month-filter.png)
+
+**Light mode.** The same numbers on a white background.
+
+![Dashboard in light mode](images/dashboard-light.png)
+
+**About the data.** Where the numbers come from, and what each word means.
+
+![About the data page in the workbook](images/about.png)
 
 ---
 
