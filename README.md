@@ -6,7 +6,7 @@ An Excel analysis of two years of sales, costs and profit at a retailer trading 
 
 [![Profit and loss dashboard](images/dashboard-dark.png)](https://dwightakins.github.io/markry-profit-and-loss-dashboard/)
 
-**Contents:** [The problem](#the-problem) | [Executive summary](#executive-summary) | [Insights](#insights) | [Recommendations](#recommendations) | [The data](#the-data) | [Limits](#limits) | [Files](#files)
+**Contents:** [The problem](#the-problem) | [Executive summary](#executive-summary) | [Insights](#insights) | [Recommendations](#recommendations) | [The data](#the-data) | [How I built it](#how-i-built-it) | [Limits](#limits) | [Files](#files)
 
 ---
 
@@ -24,7 +24,7 @@ They needed answers to five questions:
 4. Which departments sell a lot but keep little?
 5. Where is the money that customers have not paid?
 
-*Markry Retail is a fictional company and the data is simulated. I created this case to show how I work through a business problem.*
+*Markry Retail is a fictional company. I created this case to show how I work through a business problem.*
 
 ---
 
@@ -107,7 +107,7 @@ Germany keeps 10.7% of its sales as profit, the lowest of 10 countries. South Af
 
 **How I estimated the amounts:** German shops reach South Africa's 14.9% margin. Groceries pays 1 cent less for every $1 it sells. Headquarter collects 10% of what it is owed. Web Store spends 10% less on adverts and sales do not drop.
 
-![Insights page in the workbook](images/insights.png)
+![Insights page](images/insights.png)
 
 ---
 
@@ -116,9 +116,52 @@ Germany keeps 10.7% of its sales as profit, the lowest of 10 countries. South Af
 - **Size:** 526,320 daily rows and 22 columns, from January 2024 to December 2025, in US dollars.
 - **One row is:** one department, in one location, on one day.
 - **Checks:** I found no blanks, duplicates or missing days. I recalculated every profit, tax and cost total, and all of them matched.
-- **Preparation:** I grouped the daily rows into 17,280 monthly rows with Power Query. Total profit was $149,126,292 before and after.
+- **Preparation:** I grouped the daily rows into months. Total profit was $149,126,292 before and after.
 
-![About the data page in the workbook](images/about.png)
+![About the data page](images/about.png)
+
+---
+
+## How I built it
+
+```
+Daily data (526,320 rows)
+  > Power Query: group into months (17,280 rows)
+  > PivotTables: one for each question
+  > Working sheet: formulas that read the PivotTables
+  > Dashboard: charts, cards and slicers
+```
+
+**1. Power Query.** I set the data types, then grouped the daily rows by year, month, business, country, location and department. This one step adds up all 13 money columns:
+
+```
+Table.Group(#"Changed Type",
+  {"Year", "Month", "Business", "Business Icon", "Country", "Location", "Department"},
+  List.Transform(
+    {"Income", "Expenses", "CAPEX", "OPEX", "Employee Costs", "Office Supply", "Utilities",
+     "Advertising", "Equipment", "Profits", "Debts", "Tax", "Net Revenue"},
+    (c) => {c, each List.Sum(Table.Column(_, c)), type number}))
+```
+
+**2. Profit margin.** I used a calculated field in the PivotTables, so Excel divides the totals. Averaging the daily percentages would give the wrong answer.
+
+```
+Profit Margin = Profits / Income
+```
+
+**3. Cards that follow the filters.** `GETPIVOTDATA` reads the PivotTable, so growth updates when someone clicks a business type:
+
+```
+=GETPIVOTDATA("Sum of Income",YoY!$A$3,"Year",2025)/GETPIVOTDATA("Sum of Income",YoY!$A$3,"Year",2024)-1
+```
+
+**4. The red bar.** One formula keeps only the lowest country and hides the rest with `NA()`. The red bar moves by itself if another country becomes the lowest.
+
+```
+=IF(Countries!B18=MIN(Countries!$B$18:$B$27),Countries!B18,NA())
+```
+
+---
 
 ## Limits
 
